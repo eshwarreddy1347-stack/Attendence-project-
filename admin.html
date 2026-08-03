@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>Admin Login</h2>
+
+<div id="login">
+    <input type="password" id="adminPassword" placeholder="Enter Admin Password">
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" style="display:none;">
+    <h2>Attendence Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Lecturer</th>
+                <th>Subject</th>
+                <th>Topic</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody"></tbody>
+
+    </table>
+
+    <br>
+
+    <button onclick="downloadCSV()">Download CSV</button>
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+    let pass=document

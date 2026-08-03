@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendence</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Mark Attendence</h2>
+
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Roll Number:</strong> <span id="roll"></span></p>
+<form id="attendenceForm" 
+
+    <div class="radio-group">
+        <label>
+            <input type="radio" name="status" value="Present" required>
+            Present
+        </label>
+
+        <label>
+            <input type="radio" name="status" value="Absent">
+            Absent
+        </label>
+    </div>
+
+    <button type="submit">Submit Attendence</button>
+
+</form>
+    
+</div>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("studentName");
+document.getElementById("roll").innerText = localStorage.getItem("rollNumber");
+
+document.getElementById("attendenceForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const status = document.querySelector('input[name="status"]:checked').value;
+
+    const attendance = {
+        name: localStorage.getItem("studentName"),
+        roll: localStorage.getItem("rollNumber"),
+        lecturer: localStorage.getItem("lecturer"),
+        subject: localStorage.getItem("subject"),
+        topic: localStorage.getItem("topic"),
+        date: localStorage.getItem("date"),
+        time: localStorage.getItem("time"),
+        status: status
+    };
+
+    let records = JSON.parse(localStorage.getItem("attendenceRecords")) || [];
+    records.push(attendance);
+    localStorage.setItem("attendenceRecords", JSON.stringify(records));
+
+    alert("Attendence Submitted Successfully!");
+
+    window.location.href = "thankyou.html";
+});
+</script>
+
+</body>
+</html>

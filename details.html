@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Lecture Details</h2>
+<form id="detailsForm" action="attendence.html">
+
+    <input type="text" id="lecturer" placeholder="Lecturer Name" required>
+
+    <input type="text" id="subject" placeholder="Subject Name" required>
+
+    <input type="text" id="topic" placeholder="Topic Name" required>
+
+    <input type="date" id="date" required>
+
+    <input type="time" id="time" required>
+
+    <button type="submit">Next</button>
+
+</form>
+</div>
+
+<script>
+document.getElementById("detailsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    localStorage.setItem("lecturer", document.getElementById("lecturer").value);
+    localStorage.setItem("subject", document.getElementById("subject").value);
+    localStorage.setItem("topic", document.getElementById("topic").value);
+    localStorage.setItem("date", document.getElementById("date").value);
+    localStorage.setItem("time", document.getElementById("time").value);
+
+    window.location.href="attendence.html";
+});
+</script>
+
+</body>
+</html>
